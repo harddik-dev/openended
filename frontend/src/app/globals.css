@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── Dark theme (default) ── */
+  :root,
+  html.dark {
+    --bg-base:        #09090f;
+    --bg-surface:     #111118;
+    --bg-elevated:    #18181f;
+    --bg-overlay:     #1e1e28;
+    --bg-hover:       #22222e;
+
+    --border:         rgba(255,255,255,0.07);
+    --border-strong:  rgba(255,255,255,0.12);
+
+    --text-primary:   #f2f2f7;
+    --text-secondary: #a0a0b8;
+    --text-muted:     #60607a;
+    --text-faint:     #3a3a52;
+
+    --accent:         #7c7cf0;
+    --accent-muted:   rgba(124,124,240,0.15);
+    --accent-border:  rgba(124,124,240,0.3);
+
+    --color-supporting:  #4ade80;
+    --color-contrasting: #f87171;
+    --color-mentioning:  #60a5fa;
+
+    --scrollbar-track:  transparent;
+    --scrollbar-thumb:  #2a2a3f;
+    --scrollbar-hover:  #3a3a56;
+    --selection-bg:     rgba(124,124,240,0.3);
+  }
+
+  /* ── Light theme ── */
+  html.light {
+    --bg-base:        #f4f4f8;
+    --bg-surface:     #ffffff;
+    --bg-elevated:    #fafafd;
+    --bg-overlay:     #f0f0f5;
+    --bg-hover:       #eaeaf2;
+
+    --border:         rgba(0,0,0,0.07);
+    --border-strong:  rgba(0,0,0,0.12);
+
+    --text-primary:   #0f0f1a;
+    --text-secondary: #4a4a6a;
+    --text-muted:     #8888a8;
+    --text-faint:     #c0c0d8;
+
+    --accent:         #5b5bd6;
+    --accent-muted:   rgba(91,91,214,0.1);
+    --accent-border:  rgba(91,91,214,0.25);
+
+    --color-supporting:  #16a34a;
+    --color-contrasting: #dc2626;
+    --color-mentioning:  #2563eb;
+
+    --scrollbar-track:  transparent;
+    --scrollbar-thumb:  #d0d0e0;
+    --scrollbar-hover:  #b8b8cc;
+    --selection-bg:     rgba(91,91,214,0.2);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+  ::selection { background: var(--selection-bg); color: var(--text-primary); }
+}
+
+@layer components {
+  .surface {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+  }
+  .surface-elevated {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border);
+  }
+  .glass-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+
+  .badge-supporting {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium;
+    background: rgba(74,222,128,0.1);
+    color: var(--color-supporting);
+    border: 1px solid rgba(74,222,128,0.25);
+  }
+  .badge-contrasting {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium;
+    background: rgba(248,113,113,0.1);
+    color: var(--color-contrasting);
+    border: 1px solid rgba(248,113,113,0.25);
+  }
+  .badge-mentioning {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium;
+    background: rgba(96,165,250,0.1);
+    color: var(--color-mentioning);
+    border: 1px solid rgba(96,165,250,0.25);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-display font-semibold text-sm
+           transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed;
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-2 rounded-xl font-display text-sm transition-all duration-200;
+    color: var(--text-secondary);
+  }
+  .btn-ghost:hover {
+    color: var(--text-primary);
+    background: var(--bg-overlay);
+  }
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl text-sm transition-colors;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    font-family: var(--font-space), sans-serif;
+  }
+  .input-field::placeholder { color: var(--text-muted); }
+  .input-field:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-muted);
+  }
+  .confidence-bar {
+    @apply h-1.5 rounded-full overflow-hidden;
+    background: var(--bg-overlay);
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-outfit), sans-serif; }
+  .font-body    { font-family: var(--font-space), sans-serif; }
+  .font-mono    { font-family: var(--font-mono), monospace; }
+
+  .text-primary   { color: var(--text-primary); }
+  .text-secondary { color: var(--text-secondary); }
+  .text-muted     { color: var(--text-muted); }
+  .text-faint     { color: var(--text-faint); }
+
+  .bg-base     { background-color: var(--bg-base); }
+  .bg-surface  { background-color: var(--bg-surface); }
+  .bg-elevated { background-color: var(--bg-elevated); }
+  .bg-overlay  { background-color: var(--bg-overlay); }
+  .bg-hover    { background-color: var(--bg-hover); }
+
+  .border-subtle { border-color: var(--border); }
+  .border-strong { border-color: var(--border-strong); }
+
+  .accent-text   { color: var(--accent); }
+  .accent-bg     { background: var(--accent-muted); }
+  .accent-border { border-color: var(--accent-border); }
+
+  .animate-fade-in  { animation: fadeIn 0.4s ease forwards; }
+  .animate-slide-up { animation: slideUp 0.45s cubic-bezier(.16,1,.3,1) forwards; }
+
+  .animate-slide-up-1 { animation: slideUp 0.45s cubic-bezier(.16,1,.3,1) 0.05s both; }
+  .animate-slide-up-2 { animation: slideUp 0.45s cubic-bezier(.16,1,.3,1) 0.10s both; }
+  .animate-slide-up-3 { animation: slideUp 0.45s cubic-bezier(.16,1,.3,1) 0.15s both; }
+  .animate-slide-up-4 { animation: slideUp 0.45s cubic-bezier(.16,1,.3,1) 0.20s both; }
+
+  @keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+}

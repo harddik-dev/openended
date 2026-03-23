@@ -1,0 +1,74 @@
+{
+  "_comment": "DAY 1 CONTRACT — commit this before writing any feature code. All team members derive data models from these schemas.",
+
+  "CitationResult": {
+    "_owner": "M2 + M4",
+    "_used_in": ["MongoDB citations collection", "GET /api/citations response", "CitationTable frontend component"],
+    "session_id":      "string (uuid-v4)",
+    "ref_id":          "string  e.g. '[24]' or '(Smith, 2021)'",
+    "cited_work":      "string  same as ref_id for MVP",
+    "context_window":  "string  2-3 sentence window, max 600 chars",
+    "classification":  "enum: 'supporting' | 'contrasting' | 'mentioning'",
+    "confidence":      "float 0.0–1.0  (below 0.65 = uncertain badge in UI)",
+    "reasoning":       "string  one sentence from GPT-4o explaining classification",
+    "page_number":     "integer (0 if unknown)"
+  },
+
+  "DocumentRecord": {
+    "_owner": "M2",
+    "_used_in": ["MongoDB documents collection", "GET /api/status response"],
+    "session_id":  "string (uuid-v4, partition key)",
+    "filename":    "string",
+    "status":      "enum: 'processing' | 'classifying' | 'complete' | 'error'",
+    "total":       "integer  total citations found",
+    "done":        "integer  citations classified so far",
+    "citations":   "CitationResult[]",
+    "summary":     "{ supporting: int, contrasting: int, mentioning: int }",
+    "created_at":  "float (Unix timestamp)"
+  },
+
+  "ChatMessage": {
+    "_owner": "M3",
+    "_used_in": ["POST /api/chat request body", "ChatPanel frontend component"],
+    "role":    "enum: 'user' | 'assistant'",
+    "content": "string"
+  },
+
+  "ChatRequest": {
+    "_owner": "M3",
+    "_used_in": ["POST /api/chat request body"],
+    "session_id": "string (uuid-v4)",
+    "message":    "string  current user question",
+    "history":    "ChatMessage[]  last 5 turns max"
+  },
+
+  "ChunkReference": {
+    "_owner": "M3",
+    "_used_in": ["Embedded in assistant chat messages as [Chunk N] tags"],
+    "chunk_index": "integer 1-based",
+    "text":        "string  chunk content (shown in source panel on click)"
+  },
+
+  "UploadResponse": {
+    "_owner": "M2",
+    "_used_in": ["POST /api/upload response", "UploadZone frontend component"],
+    "session_id": "string (uuid-v4)",
+    "status":     "'processing'"
+  },
+
+  "StatusResponse": {
+    "_owner": "M2",
+    "_used_in": ["GET /api/status/{id} response", "ProcessingStatus frontend component"],
+    "status": "enum: 'processing' | 'classifying' | 'complete' | 'error'",
+    "done":   "integer",
+    "total":  "integer"
+  },
+
+  "CitationsResponse": {
+    "_owner": "M2",
+    "_used_in": ["GET /api/citations/{id} response", "CitationTable + DonutChart frontend components"],
+    "citations": "CitationResult[]",
+    "summary":   "{ supporting: int, contrasting: int, mentioning: int }",
+    "filename":  "string"
+  }
+}
